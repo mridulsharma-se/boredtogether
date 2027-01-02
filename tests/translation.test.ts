@@ -27,6 +27,7 @@ test("on-device translation automatically targets selected device language and f
   assert.ok(pairs.every(pair=>JSON.stringify(pair)===JSON.stringify({sourceLanguage:"fr",targetLanguage:"en"})));
   assert.equal(detectors,1);assert.equal(translators,1);
   assert.deepEqual(await translateLocal("hello","en-IN",false,true),{status:"same"});
+  assert.deepEqual(await translateLocal(".","en-IN",false,true),{status:"unknown"});
   assert.equal(notifications,2);
   assert.deepEqual(await translateLocal("bonjour","zh-TW",false,true),{status:"translated",text:"hello"});
   assert.ok(pairs.some(pair=>JSON.stringify(pair)===JSON.stringify({sourceLanguage:"fr",targetLanguage:"zh-Hant"})));
