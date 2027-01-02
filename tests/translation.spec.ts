@@ -24,14 +24,17 @@ test("incoming messages follow the device language and can show the original",as
   await sender.getByRole("button",{name:"Send",exact:true}).click();
   const message=reader.locator("article").filter({hasText:"Bonjour mon ami"});
   await expect(message.getByText("[en] Bonjour mon ami",{exact:true})).toBeVisible();
+  await expect(message.getByText("[en] Bonjour mon ami",{exact:true})).toHaveAttribute("lang","en-IN");
   await message.getByRole("button",{name:"Translated locally · Original"}).click();
   await expect(message.getByText("Bonjour mon ami",{exact:true})).toBeVisible();
+  await expect(message.getByText("Bonjour mon ami",{exact:true})).toHaveAttribute("dir","auto");
   await message.getByRole("button",{name:"Show translation"}).click();
   await reader.evaluate(()=>{
    (window as unknown as {testLanguage:string}).testLanguage="es-ES";
    window.dispatchEvent(new Event("languagechange"));
   });
   await expect(message.getByText("[es] Bonjour mon ami",{exact:true})).toBeVisible();
+  await expect(message.getByText("[es] Bonjour mon ami",{exact:true})).toHaveAttribute("lang","es-ES");
  }finally{
   await senderContext.close();
   await readerContext.close();
