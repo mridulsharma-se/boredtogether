@@ -265,7 +265,7 @@ export function Lounge() {
        <div className="message-body">
         {!grouped&&<div className="message-meta">{own?<strong>{m.author.name} <span className="you-label">· you</span></strong>:<button className="message-person" title="View friend options" aria-label={"Friend options for "+m.author.name} onClick={()=>openFriends(m.author)}>{m.author.name}</button>}<time dateTime={date.toISOString()}>{time}</time></div>}
         {m.replyTo&&<button className="reply-preview quote-link" disabled={!quote} onClick={()=>document.getElementById("chat-"+m.replyTo)?.scrollIntoView({block:"nearest"})}>↳ {quote?quote.author.name+": "+quote.text.slice(0,90):"Earlier message"}</button>}
-        <TranslatedText text={m.text} enabled={translation&&!own}/>
+        <TranslatedText text={m.text} enabled={translation}/>
         {reactions.some(e=>m.reactions[e]?.length>0)&&<div className="message-actions">{reactions.filter(e=>m.reactions[e]?.length).map(e=><button key={e} aria-pressed={m.reactions[e].includes(guest.id)} onClick={()=>action(a=>socket.current!.emit("chat:react",{id:m.id,emoji:e},a))}>{e} {m.reactions[e].length}</button>)}</div>}
        </div>
        <details className="message-tools"><summary aria-label={"Actions for "+m.author.name} title={time}>···</summary><div className="message-menu">

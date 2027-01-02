@@ -35,6 +35,9 @@ test("incoming messages follow the device language and can show the original",as
   });
   await expect(message.getByText("[es] Bonjour mon ami",{exact:true})).toBeVisible();
   await expect(message.getByText("[es] Bonjour mon ami",{exact:true})).toHaveAttribute("lang","es-ES");
+  await reader.getByRole("combobox",{name:"Chat message"}).fill("Bonjour de moi");
+  await reader.getByRole("button",{name:"Send",exact:true}).click();
+  await expect(reader.getByText("[es] Bonjour de moi",{exact:true})).toBeVisible();
  }finally{
   await senderContext.close();
   await readerContext.close();
