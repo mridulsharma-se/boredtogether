@@ -56,9 +56,9 @@ h1,h2,h3,.brand,.friends-panel h3 {
 .site-footer { padding-block: 22px max(24px,var(--safe-bottom)); gap: 16px; flex-wrap: wrap; align-items: center }
 .site-footer>span { display:flex; gap:7px; align-items:center; font-weight:700 }
 .site-footer a { display:inline-grid; align-items:center; min-height:44px }
-body:has(.landing) { background:#2d2143 }
-.landing + .site-footer { margin:0 auto; border:0; color:#ffdcbd }
-.landing + .site-footer a { color:#f7def6 }
+html { -webkit-text-size-adjust:100%; text-size-adjust:100% }
+body:has(.landing),body:has(.lounge-shell) { min-height:0 }
+body:has(.landing) { background:#fff6e6 }
 .page-shell { padding: clamp(24px,5vw,68px) 22px; max-width: 800px }
 .page-shell p,.page-shell li { color:#584e65; line-height:1.7; font-size:16px }
 .page-shell li + li { margin-top:10px }
@@ -68,7 +68,9 @@ body:has(.landing) { background:#2d2143 }
 dialog:is(.consent-dialog,.profile-modal) {
   color:var(--ink); border:1px solid #d8c3bf; border-radius:24px;
   background: #fffaf2; padding:clamp(18px,4vw,28px);
-  width:min(430px,calc(100% - 28px)); max-height: calc(100dvh - 32px);
+  width:min(430px,calc(100% - 28px)); max-height:calc(100vh - 24px); max-height:calc(var(--visible-height,100dvh) - 24px);
+  inset-block-start:var(--visual-top,0px);
+  inset-block-end:max(0px,100dvh - var(--visible-height,100dvh) - var(--visual-top,0px));
   overscroll-behavior: contain; box-shadow: 0 18px 76px #2e164f3b;
 }
 dialog::backdrop { background:#24183480; backdrop-filter:blur(6px) }
@@ -123,4 +125,12 @@ dialog :is(.primary,.secondary).wide { min-height:50px; margin-bottom:4px }
 .avatar-picker button[aria-pressed=true] { background:#eee4ff; border-color:var(--plum); box-shadow:0 0 0 1px var(--plum) }
 @media(max-width:380px) {
   .avatar-picker { grid-template-columns:repeat(3,1fr) }
+}
+@media(max-height:560px) {
+  dialog.consent-dialog { padding:14px 18px }
+  .consent-dialog .dialog-head { margin-bottom:0 }
+  .consent-dialog .entry-name { margin:10px 0 0 }
+  .consent-dialog .check-line { min-height:40px }
+  .consent-dialog .wide { margin-top:6px }
+  .consent-dialog small { margin-top:6px }
 }

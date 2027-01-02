@@ -24,7 +24,7 @@ export function CafeGuide() {
         <span><Icon size={22} aria-hidden/></span>
         <div><strong>{title}</strong><p>{body}</p></div>
       </div>)}
-      <p>For guests 18 and over. Read the <Link href="/guidelines">community rules</Link>.</p>
+      <p>For guests 18 and over. Read the <Link href="/guidelines">community rules</Link> and <Link href="/privacy">privacy policy</Link>.</p>
       <button className="primary wide" onClick={() => dialog.current?.close()}>Got it</button>
     </dialog>
   </>;

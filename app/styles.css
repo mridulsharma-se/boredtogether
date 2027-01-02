@@ -142,7 +142,7 @@ input:not([type=checkbox]),select,textarea{border:1px solid #cfc1b2;border-radiu
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
 .gallery-item{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface)}
 .gallery-item img{width:100%;height:auto;border-radius:8px;display:block}
-@media(max-width:820px){
+@media(max-width:960px){
  .lounge-layout{grid-template-columns:1fr}
  .chat-panel{position:static;height:420px}
  .lounge-shell,.page-shell{padding:20px 16px}
@@ -188,15 +188,6 @@ input:not([type=checkbox]),select,textarea{border:1px solid #cfc1b2;border-radiu
 .panel-tabs{flex-wrap:wrap;gap:15px}
 .activity-panel .compose{margin:10px 0}
 .activity-panel .compose input{flex:1}
-@media(max-width:820px){
- .lounge-layout{display:flex;flex-direction:column;gap:12px}
- .lounge-left{display:contents}
- .lounge-layout .scene-frame{order:1;width:100%}
- .lounge-layout .scene-tools{order:2;width:100%;margin:0}
- .lounge-layout .chat-panel{order:3;width:100%}
- .lounge-layout .panel-tabs{order:4;width:100%;margin:0}
- .lounge-layout .activity-panel{order:5;width:100%}
-}
 .day-summary{padding:14px 0 18px;border-bottom:1px solid var(--line);margin:12px 0}
 .day-summary h2{margin:4px 0}
 .summary-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
@@ -240,7 +231,7 @@ input:not([type=checkbox]),select,textarea{border:1px solid #cfc1b2;border-radiu
 .scene-person{max-width:24%}
 .person-name,.person-mood{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .scene-person:has(.is-self){z-index:4}
-@media(max-width:820px){
+@media(max-width:960px){
  .site-header{height:58px}
  .brand-mark{width:34px;height:34px}
  .site-header nav{gap:10px}
@@ -258,14 +249,6 @@ input:not([type=checkbox]),select,textarea{border:1px solid #cfc1b2;border-radiu
  .mobile-room-nav button{position:relative;min-height:42px;border-radius:8px;font-size:14px;font-weight:700;color:var(--muted)}
  .mobile-room-nav button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px #392b4020}
  .nav-dot{display:inline-block;margin-left:5px;width:7px;height:7px;border-radius:50%;background:#a66a3d}
- .lounge-shell[data-view=chat]{height:calc(var(--visible-height,100dvh) - 58px);min-height:250px;display:flex;flex-direction:column}
- .lounge-shell[data-view=chat] .lounge-layout{flex:1;min-height:0}
- .lounge-shell[data-view=chat] .lounge-left{display:none}
- .lounge-shell[data-view=chat] .chat-panel{height:100%;flex:1;min-height:0;position:relative}
- .lounge-shell:not([data-view=chat]) .chat-panel{display:none}
- .lounge-shell[data-view=lounge] .panel-tabs,.lounge-shell[data-view=lounge] .activity-panel{display:none}
- .lounge-shell[data-view=activities] .scene-frame,.lounge-shell[data-view=activities] .scene-tools{display:none}
- .lounge-shell[data-view=activities] .panel-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
  .panel-tabs button{font-size:12px;min-height:44px}
  .chat-panel{padding:12px;box-shadow:0 2px 0 #e2d6c6}
  .chat-title h2{font-size:23px}
@@ -283,8 +266,6 @@ input:not([type=checkbox]),select,textarea{border:1px solid #cfc1b2;border-radiu
  .scene-tools>span{width:100%}
  .toast{bottom:max(12px,env(safe-area-inset-bottom));width:max-content;max-width:90vw;pointer-events:none}
  .connection-banner{font-size:12px;padding:4px 8px;margin-bottom:8px}
- body:has(.lounge-shell[data-view=chat]) .site-footer{display:none}
- body:has(.lounge-shell[data-view=chat]){min-height:0}
 }
 @media(max-width:380px){
  .heading-tools{gap:4px}
@@ -307,11 +288,6 @@ input:not([type=checkbox]),select,textarea{border:1px solid #cfc1b2;border-radiu
 .guest-roster li>span{flex:1;overflow-wrap:anywhere}
 .roster-mood{display:block}
 .guest-roster li button{min-width:44px;min-height:44px;font-size:15px;padding:6px}
-@media(min-width:821px){.lounge-layout{grid-template-columns:minmax(0,1fr) minmax(325px,400px)}}
-@media(max-width:820px){
- .lounge-layout .guest-roster{order:3;margin:0;width:100%}
- .lounge-shell[data-view=activities] .guest-roster{display:none}
-}
 @media(max-width:350px){
  .lounge-heading{flex-wrap:wrap;gap:5px}
  .heading-tools{margin-left:auto}
@@ -333,8 +309,8 @@ input:not([type=checkbox]),select,textarea{border:1px solid #cfc1b2;border-radiu
 .chat-starters{display:flex;align-items:center;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:4px 0;flex:none}
 .chat-starters button{font-size:12px;font-weight:650;color:var(--plum);min-height:36px;padding:4px 7px;border-radius:7px}
 .chat-starters button:hover:not(:disabled){background:#eee3d6}
-@media(max-width:820px){.chat-starters button{min-height:44px}}
-@media(max-width:820px) and (max-height:460px){.chat-starters{display:none}}
+@media(max-width:960px){.chat-starters button{min-height:44px}}
+@media(max-width:960px) and (max-height:460px){.chat-starters{display:none}}
 
 .entry-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px;margin-top:16px;font-size:14px;font-weight:700}
 .entry-name span{font-weight:400;color:var(--muted);font-size:12px}
@@ -352,17 +328,7 @@ input:not([type=checkbox]),select,textarea{border:1px solid #cfc1b2;border-radiu
 .friends-panel{display:flex;flex:1;min-height:0;flex-direction:column;gap:9px;overflow:hidden}.friends-panel h3{margin:0;font-family:inherit;font-size:20px}.friends-intro{flex:none}.friends-intro p{margin:3px 0;color:var(--muted);font-size:13px}.friend-code{display:flex;gap:6px;align-items:flex-end;flex:none}.friend-code label{flex:1;min-width:0;font-size:12px;color:var(--muted)}.friend-code input{width:100%;padding:8px;font-family:monospace;font-size:13px}.friend-add{flex:none}.friend-add input{min-width:0}.friends-list{flex:1;overflow:auto;min-height:0}.friend-row{display:flex;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.friend-info{flex:1;min-width:0;overflow:hidden}.friend-info strong,.friend-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.friend-info small,.private-heading small,.friends-footnote{font-size:11px;color:var(--muted)}.friend-actions{display:flex;gap:4px;align-items:center}.friend-actions details{position:relative}.friend-actions summary{cursor:pointer;padding:9px;list-style:none}.friend-menu{display:grid;position:absolute;right:0;top:100%;z-index:6;min-width:120px;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 16px #0002;padding:5px}.friend-menu button{padding:8px;text-align:left}.private-security{font-size:12px;color:var(--muted);margin:0;flex:none;line-height:1.4}.private-security details{display:inline-block;margin-left:6px}.private-security summary{cursor:pointer;text-decoration:underline}.fingerprints{padding:8px;border:1px solid var(--line);border-radius:8px;max-width:100%}.fingerprints p{margin:0 0 6px}.fingerprints code{display:block;overflow-wrap:anywhere;font-size:10px;margin-bottom:4px}.private-error{font-size:12px;color:#9b3433;margin:0;flex:none}.friends-footnote{margin:0;line-height:1.35}.private-heading{display:flex;align-items:center;gap:8px;flex:none}.private-heading div{flex:1;min-width:0}.private-heading strong,.private-heading small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.private-scroll{display:flex;flex-direction:column;gap:9px;padding:4px;min-height:0;flex:1;overflow:auto;scrollbar-width:thin}.private-message{display:flex;flex:none}.private-message.mine{justify-content:flex-end}.private-bubble{max-width:90%;padding:8px 10px;border:1px solid var(--line);border-radius:13px;background:#ede6dc;min-width:0}.private-message.mine .private-bubble{background:#e1d8e8;border-color:#cbb9d5}.private-bubble p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4;font-size:14px}.private-bubble time{font-size:10px;color:var(--muted);display:inline-block;margin-right:7px}.private-report{display:grid;gap:5px;padding:8px;background:#f0e6dd;border-radius:10px;flex:none}.private-report textarea{width:100%;resize:vertical;min-height:45px}.private-report div{display:flex;justify-content:flex-end;gap:6px}.friends-panel .chat-form{flex:none}.friends-panel .chat-form small{font-size:10px;color:var(--muted)}.friend-roster{min-width:30px;padding:4px!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:760px){.chat-switch button{min-height:36px}.chat-switch{margin-bottom:4px;padding-bottom:4px}.friend-code input,.friend-add input,.private-report textarea,.friends-panel .chat-form input{font-size:16px}.friend-row .primary,.friend-row .secondary,.private-heading .secondary{min-height:42px;padding:7px 9px}.friend-info small{font-size:11px}.friends-panel{gap:6px}.friends-intro h3{font-size:17px}.friends-intro p{margin:2px 0}.friend-code input{font-size:12px}.private-security{font-size:11px}.private-bubble p{font-size:15px}.translation-setting{font-size:11px}.translation-link{min-height:28px}}
 
-/* On small screens chat is an app-sized surface, not a scrolling document.
-   visualViewport accounts for Android's IME and iOS overlay keyboards. */
-@media(max-width:820px){
- html:has(.lounge-shell[data-view=chat]),body:has(.lounge-shell[data-view=chat]){overflow:hidden;overscroll-behavior:none;height:100%;min-height:0}
- body:has(.lounge-shell[data-view=chat])>.site-header{position:fixed;inset:var(--visual-top,0px) 0 auto;height:58px;min-height:0;z-index:10;width:100%;max-width:none;background:var(--paper);margin:0;padding-block:0;flex-wrap:nowrap}
- .lounge-shell[data-view=chat]{position:fixed;inset:calc(var(--visual-top,0px) + 58px) 0 auto;height:calc(var(--visible-height,100dvh) - 58px);width:100%;max-width:none;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:8px 9px max(6px,env(safe-area-inset-bottom));margin:0}
- .lounge-shell[data-view=chat] .lounge-heading,.lounge-shell[data-view=chat] .mobile-room-nav{flex-shrink:0}
- .lounge-shell[data-view=chat] .lounge-layout{display:flex;flex:1 1 0;align-items:stretch;min-height:0;min-width:0;gap:0;overflow:hidden}
- .lounge-shell[data-view=chat] .chat-panel{height:auto;flex:1 1 0;min-height:0;min-width:0;width:100%;overflow:hidden}
- .lounge-shell[data-view=chat] .chat-title,.lounge-shell[data-view=chat] .chat-disclaimer,.lounge-shell[data-view=chat] .chat-starters,.lounge-shell[data-view=chat] .typing,.lounge-shell[data-view=chat] .chat-form{flex:none}
- .lounge-shell[data-view=chat] .chat-form{display:flex;flex-direction:column;gap:5px;margin:0;padding-top:5px}
+@media(max-width:960px){
  .lounge-shell[data-view=chat] .chat-form select{order:-1;align-self:flex-start;margin:0;min-height:32px;padding:4px 7px}
  .lounge-shell[data-view=chat] .chat-form .compose{order:2;flex:none}
  .lounge-shell[data-view=chat] .chat-form .compose input,.lounge-shell[data-view=chat] .chat-form .compose button{min-height:44px}
@@ -370,15 +336,6 @@ input:not([type=checkbox]),select,textarea{border:1px solid #cfc1b2;border-radiu
  .lounge-shell[data-view=chat] .toast{position:absolute;top:8px;bottom:auto}
  /* Compact even on short landscape screens without the keyboard. Keep navigation
     visible unless the keyboard is actually open. */
- body:has(.lounge-shell[data-view=chat][data-compact=true])>.site-header{display:none}
- .lounge-shell[data-view=chat][data-compact=true]{top:var(--visual-top,0px);height:var(--visible-height,100dvh);padding:4px 4px 10px}
- .lounge-shell[data-view=chat][data-compact=true] .lounge-heading,.lounge-shell[data-view=chat][data-compact=true] .chat-title,.lounge-shell[data-view=chat][data-compact=true] .chat-disclaimer,.lounge-shell[data-view=chat][data-compact=true] .chat-starters,.lounge-shell[data-view=chat][data-compact=true] .chat-panel>.translation-setting,.lounge-shell[data-view=chat][data-compact=true] .chat-form>select,.lounge-shell[data-view=chat][data-compact=true] .friends-panel .chat-form>small{display:none}
- .lounge-shell[data-view=chat][data-compact=true] .mobile-room-nav{margin:0 0 4px;padding:3px;min-height:0}
- .lounge-shell[data-view=chat][data-compact=true] .mobile-room-nav button{min-height:32px;padding:3px}
- .lounge-shell[data-view=chat][data-keyboard=open] .mobile-room-nav{display:none}
- .lounge-shell[data-view=chat][data-compact=true] .chat-panel{padding:5px 8px 8px;border-radius:10px;box-shadow:none}
- .lounge-shell[data-view=chat][data-compact=true] .chat-switch{margin-bottom:3px;padding-bottom:3px}
- .lounge-shell[data-view=chat][data-compact=true] .chat-switch button{min-height:30px;padding:5px 7px}
  .lounge-shell[data-view=chat][data-compact=true] .private-heading{gap:6px}
  .lounge-shell[data-view=chat][data-compact=true] .private-heading .secondary{min-height:34px;padding:4px 8px}
  .lounge-shell[data-view=chat][data-compact=true] .private-security{font-size:10px}
@@ -399,44 +356,23 @@ input:not([type=checkbox]),select,textarea{border:1px solid #cfc1b2;border-radiu
 .friend-load-error p{flex:1}.friends-list{overscroll-behavior:contain}.friend-row:last-child{border-bottom:0}
 @media(max-width:760px){.friend-row{padding:9px 0}.message-person{padding:3px 0}.friend-section-title{font-size:12px}.friends-footnote{padding-bottom:3px}}
 
-/* Mobile chat must never be a clipped fixed-height document. Normal browsing
-   remains scrollable even if an embedded WebView reports a stale viewport.
-   Only a genuinely open keyboard uses a visual-viewport-anchored surface. */
-@media(max-width:820px){
- html:has(.lounge-shell[data-view=chat][data-keyboard=closed]),body:has(.lounge-shell[data-view=chat][data-keyboard=closed]){height:auto;min-height:0;overflow-y:auto;overscroll-behavior-y:auto}
- body:has(.lounge-shell[data-view=chat][data-keyboard=closed])>.site-header{position:relative;inset:auto;height:54px;min-height:54px}
- .lounge-shell[data-view=chat][data-keyboard=closed]{position:relative;inset:auto;height:calc(max(var(--visible-height,100dvh),100dvh) - 54px);min-height:390px;overflow:visible;padding:8px 9px max(8px,env(safe-area-inset-bottom))}
- .lounge-shell[data-view=chat][data-keyboard=closed][data-compact=true]{height:max(var(--visible-height,100dvh),100dvh);min-height:300px;padding:5px}
- .lounge-shell[data-view=chat][data-keyboard=closed][data-compact=true] .chat-title{display:flex}
- .lounge-shell[data-view=chat][data-keyboard=closed] .lounge-layout{overflow:visible;min-height:280px}
- .lounge-shell[data-view=chat] .lounge-heading{margin-bottom:8px}
- .lounge-shell[data-view=chat] .mobile-room-nav{margin-bottom:8px}
- .lounge-shell[data-view=chat] .mobile-room-nav button{min-height:38px}
- .lounge-shell[data-view=chat] .chat-panel{padding:9px 10px max(9px,env(safe-area-inset-bottom));gap:0}
+@media(max-width:960px){
  .lounge-shell[data-view=chat] .chat-switch{margin-bottom:5px;padding-bottom:5px}
  /* The tabs already identify public chat. Keep the live status and privacy
     notice, and place translation controls in guest settings on phones. */
  .lounge-shell[data-view=chat] .chat-title h2{font:600 12px/1.3 Inter,system-ui,sans-serif;letter-spacing:0;color:var(--muted)}
  .lounge-shell[data-view=chat] .chat-title .live-count{font-size:11px}
  .lounge-shell[data-view=chat] .chat-disclaimer{font-size:11px;line-height:1.4;padding:3px 0 5px}
- .lounge-shell[data-view=chat] .chat-panel>.translation-setting{display:none}
  .lounge-shell[data-view=chat] .chat-starters{padding:0}
  .lounge-shell[data-view=chat] .chat-starters button{min-height:32px;padding:3px 7px}
  .lounge-shell[data-view=chat] .chat-form{flex:0 0 auto;gap:5px;padding-top:6px}
  .lounge-shell[data-view=chat] .chat-form .compose{order:0;flex:0 0 auto;min-height:44px}
  .lounge-shell[data-view=chat] .chat-form select{order:1;min-height:30px;font-size:12px}
  .lounge-shell[data-view=chat] .message-scroll{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior-y:contain}
- .lounge-shell[data-view=chat][data-keyboard=closed] .chat-panel{overflow-y:auto;overscroll-behavior-y:auto}
- .lounge-shell[data-view=chat][data-keyboard=closed] .chat-panel>.message-scroll{min-height:95px}
- .lounge-shell[data-view=chat][data-keyboard=closed] .chat-form{position:sticky;bottom:0;z-index:3;background:var(--surface)}
  .lounge-shell[data-view=chat] .unread{flex:none}
  .lounge-shell[data-view=chat] .reply-preview{max-height:52px;overflow:auto}
- .lounge-shell[data-view=chat][data-keyboard=open] .chat-panel{padding:5px 8px 8px}
  .lounge-shell[data-view=chat][data-keyboard=open] .chat-title,.lounge-shell[data-view=chat][data-keyboard=open] .chat-disclaimer,.lounge-shell[data-view=chat][data-keyboard=open] .chat-starters,.lounge-shell[data-view=chat][data-keyboard=open] .chat-form select{display:none}
  /* Even a very short keyboard viewport can scroll to the composer. */
- .lounge-shell[data-view=chat][data-keyboard=open] .chat-panel{overflow-y:auto;overscroll-behavior:contain}
- .lounge-shell[data-view=chat][data-keyboard=open] .chat-panel>.message-scroll{min-height:50px}
- .lounge-shell[data-view=chat][data-keyboard=open] .friends-panel[data-conversation=open] .private-scroll{min-height:40px}
 }
 
 /* The room's miniature world — every sprite aligns with a plot. */
@@ -488,7 +424,7 @@ input:not([type=checkbox]),select,textarea{border:1px solid #cfc1b2;border-radiu
 .current-activity .world-cells button,.current-activity .object-picker button,.current-activity .world-controls button{margin:0}
 
 /* A room-first layout, with a quiet, compact conversation alongside it. */
-@media(min-width:821px){
+@media(min-width:961px){
  .home{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(28px,5vw,80px);max-width:1240px;min-height:calc(100svh - 172px);padding:40px 32px}
  .home-intro{text-align:left;padding:0}.home h1{font-size:clamp(96px,10vw,152px);margin-bottom:17px}
  .home-intro p{font-size:clamp(20px,2.2vw,29px)}
@@ -497,7 +433,6 @@ input:not([type=checkbox]),select,textarea{border:1px solid #cfc1b2;border-radiu
  .lounge-shell{padding:22px clamp(20px,3vw,46px)}
  .lounge-heading{margin-bottom:16px}.lounge-heading h1{font-size:39px;margin:0}
  .lounge-layout{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:22px}
- .chat-panel{height:clamp(340px,calc(100dvh - 180px),870px);padding:14px 16px;top:12px;min-width:0}
  .scene-tools{margin:12px 0}.chat-title h2{font-size:18px;letter-spacing:-.02em}
 }
 .chat-panel{border-color:#d8cbbd;box-shadow:0 3px 0 #e7dbcc}
@@ -538,7 +473,7 @@ input:not([type=checkbox]),select,textarea{border:1px solid #cfc1b2;border-radiu
 .activity-invite strong{white-space:nowrap}
 .unread{font-weight:650;min-height:32px;background:#e8dded}
 .chat-empty{min-height:145px;gap:6px;padding:12px 10px}.chat-empty>svg{margin:auto}.chat-empty button{justify-self:center;margin-top:5px;font-size:13px}
-@media(max-width:820px){
+@media(max-width:960px){
  .lounge-shell[data-view=chat] .chat-panel{gap:0}
  .lounge-shell[data-view=chat] .chat-switch{margin-bottom:5px}
  .lounge-shell[data-view=chat] .chat-form .compose .mention-select{order:-1;min-height:44px}
@@ -603,7 +538,7 @@ input:not([type=checkbox]),select,textarea{border:1px solid #cfc1b2;border-radiu
 .private-bubble{border:0;box-shadow:0 1px 0 #d9cebf;padding:9px 12px;border-radius:4px 14px 14px 14px}
 .private-message.mine .private-bubble{border-radius:14px 4px 14px 14px;box-shadow:0 1px 0 #c9b8d4}
 .private-message .translation-link{font-size:10px;color:#776776}
-@media(max-width:820px) and (max-height:560px){.activity-invite{display:none}.lounge-shell[data-view=chat] .chat-form .compose .mention-select{display:none}}
+@media(max-width:960px) and (max-height:560px){.activity-invite{display:none}.lounge-shell[data-view=chat] .chat-form .compose .mention-select{display:none}}
 
 /* Optional feedback, without taking space away from the chat composer. */
 .chat-title{gap:6px}
@@ -619,30 +554,6 @@ input:not([type=checkbox]),select,textarea{border:1px solid #cfc1b2;border-radiu
 .more-games{display:block;width:100%;min-height:40px;background:transparent;border:0;color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:3px;margin-top:8px;cursor:pointer}
 .more-games:hover,.more-games:focus-visible{color:var(--ink)}
 
-/* A small two-player chess table, shared alongside the lounge. */
-.chess-panel{max-width:600px}
-.chess-heading{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:12px}
-.chess-heading h2{margin-bottom:3px}
-.chess-clock{font-variant-numeric:tabular-nums;font-weight:700;background:#e9e1ed;border-radius:9px;padding:7px 10px}
-.chess-players{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:650;margin-bottom:8px}
-.chess-players span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chess-player-dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #403247;background:#faf5e9}
-.chess-player-dot.black{background:#392e3f}
-.chess-status{min-height:22px;margin-bottom:10px!important;font-size:13px!important}
-.chess-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:min(100%,440px);aspect-ratio:1;border:2px solid #55485a;border-radius:10px;overflow:hidden;margin:0 auto 12px;touch-action:manipulation}
-.chess-square{position:relative;display:grid;place-items:center;min-width:0;min-height:0;padding:0;border:0;border-radius:0;color:#352d3d;line-height:1;cursor:pointer}
-.chess-square.light{background:#eee4d2}.chess-square.dark{background:#a998ab}
-.chess-square.last{box-shadow:inset 0 0 0 999px #eed77935}.chess-square.selected{box-shadow:inset 0 0 0 3px #e9b866,inset 0 0 0 999px #f3df9b55}
-.chess-square.target:not(:has(.chess-target)){box-shadow:inset 0 0 0 4px #e9b866}
-.chess-square:disabled{opacity:1;cursor:default}.chess-square:focus-visible{outline:3px solid #d48626;outline-offset:-4px;z-index:1}
-.chess-piece{font-family:'DejaVu Sans','Arial Unicode MS',serif;font-size:clamp(24px,8.4vw,42px);line-height:1;user-select:none;position:relative;z-index:1}
-.chess-piece.white{color:#fffaf0;text-shadow:-1px -1px 0 #3a2e40,1px -1px 0 #3a2e40,-1px 1px 0 #3a2e40,1px 1px 0 #3a2e40}
-.chess-piece.black{color:#312737;text-shadow:0 1px 1px #fff9}
-.chess-target{position:absolute;width:26%;aspect-ratio:1;border-radius:50%;background:#3c334755}
-.chess-rank,.chess-file{position:absolute;font:600 9px/1 system-ui,sans-serif;opacity:.7}.chess-rank{top:3px;left:3px}.chess-file{bottom:3px;right:3px}
-.chess-promotion{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;font-size:13px}.chess-promotion strong{width:100%}.chess-promotion button.secondary{padding:7px 9px;text-transform:capitalize}.chess-cancel{padding:8px;color:var(--muted);text-decoration:underline}
-.chess-last{font-size:12px!important;margin-bottom:10px!important}.chess-panel>.wide{margin-top:8px}.chess-footnote{display:block;margin-top:12px;color:var(--muted)}
-@media(max-width:760px){.lounge-shell[data-view=activities] .panel-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}.lounge-shell[data-view=activities] .panel-tabs button{font-size:11px}.chess-panel{padding:14px}.chess-piece{font-size:clamp(24px,9.3vw,42px)}}
 
 /* Mentions stay next to the composer, including with the phone keyboard open. */
 .mention-composer{position:relative;flex:1;min-width:0}
@@ -657,5 +568,5 @@ input:not([type=checkbox]),select,textarea{border:1px solid #cfc1b2;border-radiu
 .adult-cancel{display:block;margin:10px auto 0;padding:8px;color:var(--muted);text-decoration:underline}
 .chat-switch button{min-width:0;white-space:nowrap}
 @media(max-width:400px){.chat-switch button{padding:7px 4px;font-size:12px}.mention-menu{max-height:min(155px,36vh)}}
-@media(max-width:820px){.lounge-shell[data-view=chat][data-keyboard=open] .mention-alert{display:none}}
+@media(max-width:960px){.lounge-shell[data-view=chat][data-keyboard=open] .mention-alert{display:none}}
 .nav-dot{display:inline-block;margin-left:5px;width:7px;height:7px;border-radius:50%;background:#a66a3d}

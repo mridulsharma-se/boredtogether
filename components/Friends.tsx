@@ -5,7 +5,7 @@ import {type Contact,type PrivateMessage} from "../lib/social";
 import type {Guest,Person} from "../lib/protocol";
 import {decryptMessage,encryptMessage,fingerprint,pinContact,sharedKey} from "../lib/private-crypto";
 import {PixelAvatar} from "./Pixel";
-import {useKeepChatBottom} from "./useChatViewport";
+import {useKeepChatBottom} from "./useAppViewport";
 import {TranslatedText} from "./TranslatedText";
 import {socialRequest,type FriendsState} from "./useFriends";
 type OpenMessage=PrivateMessage&{text:string|null};

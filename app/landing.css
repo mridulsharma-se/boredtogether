@@ -1,6 +1,7 @@
 .landing {
   position:relative; isolation:isolate; overflow:hidden;
-  height:max(610px,100svh);
+  height:100vh; height:100dvh; max-height:var(--visible-height,100vh); margin-top:var(--visual-top,0px);
+  container:sky / size;
   background:linear-gradient(#fff6e6, #fcddba 46%);
 }
 .landing .site-header { height:calc(84px + env(safe-area-inset-top)); padding-top:env(safe-area-inset-top); border:0 }
@@ -20,10 +21,10 @@
   color:#56435c; font-size:13px; font-weight:700;
 }
 .welcome h1 {
-  position:relative; font-size:clamp(72px,min(17svh,15vw),180px);
+  position:relative; font-size:clamp(72px,min(17cqh,15vw),180px);
   font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 88;
   line-height:1; font-weight:850; letter-spacing:-.034em;
-  margin:clamp(6px,1.3svh,18px) .05em 0 0;
+  margin:clamp(6px,1.3cqh,18px) .05em 0 0;
 }
 .welcome h1 span { color:#d95745 }
 .welcome h1 i {
@@ -32,34 +33,33 @@
 }
 .welcome h1 i:first-child { left:-.38em; top:.46em }
 .welcome h1 i:last-child { right:-.4em; top:.05em; background:#aa78bb; animation-delay:-1.2s }
-.welcome-copy p { font-size:clamp(19px,min(3.1svh,3.2vw),31px); letter-spacing:-.04em; font-weight:500; color:#5d425c }
+.welcome-copy p { font-size:clamp(19px,min(3.1cqh,3.2vw),31px); letter-spacing:-.04em; font-weight:500; color:#5d425c }
 .enter-cafe {
-  min-height:clamp(52px,6.7svh,64px); margin:clamp(20px,3.5svh,40px) 0 17px;
+  min-height:clamp(52px,6.7cqh,64px); margin:clamp(20px,3.5cqh,40px) 0 17px;
   padding:12px 28px; border-radius:18px; font-size:18px; gap:20px; letter-spacing:-.025em;
   box-shadow:0 4px #332446,0 10px 20px #4f2b5024; background:#65449c;
 }
 .enter-cafe svg { transition:transform .2s }
 .enter-cafe:hover svg { transform:translateX(4px) }
 .welcome-copy small { font-size:13px; font-weight:600; color:#6b5061; white-space:pre-wrap }
-@media(min-aspect-ratio: 5/3) {
+@container sky (min-aspect-ratio: 5/3) {
   .rooftop img { object-fit:fill }
 }
 @media(max-width:820px) {
   .landing .site-header { height:calc(68px + env(safe-area-inset-top)) }
-  .welcome h1 { font-size:min(23vw,max(90px,15svh)) }
+  .welcome h1 { font-size:min(23vw,max(90px,15cqh)) }
   .rooftop { height:65% }
 }
 @media(max-width:620px) {
-  .landing { height:max(575px,100svh) }
-  .welcome h1 { font-size:min(24vw,max(84px,14svh)); margin-block:17px 7px }
+  .welcome h1 { font-size:min(24vw,max(84px,14cqh)); margin-block:17px 7px }
   .welcome-copy { top:calc(35% + env(safe-area-inset-top) * .5) }
   .welcome-copy p { font-size:clamp(18px,5.3vw,24px) }
   .enter-cafe { font-size:17px; width:min(92%,320px); padding-inline:9px; min-height:56px }
   .rooftop { height:min(65%,125vw) }
   .cafe-count,.welcome-copy small { font-size:12px }
 }
-@media(max-height:675px) {
-  .landing .site-header { height:60px }
+@container sky (height <= 675px) {
+  .landing .site-header { height:calc(56px + env(safe-area-inset-top)) }
   .welcome h1 { margin:6px 0 0 }
   .welcome-copy { top:35% }
   .enter-cafe { margin:16px 0 13px; min-height:48px }
@@ -72,7 +72,36 @@
 @media(max-width:820px) and (orientation:portrait) {
   .rooftop::after {
     content:""; position:absolute; inset:auto 0 45%;
-    height:min(25vw,22svh); background:url('/clouds.webp') center/100% 100%;
+    height:min(25vw,22cqh); background:url('/clouds.webp') center/100% 100%;
     mask-image:linear-gradient(transparent,#000 24% 85%,transparent);
   }
+}
+
+
+/* Short in-app windows leave room for the join button and the roof terrace. */
+@container sky (height < 550px) {
+  .welcome-copy { top:calc(37% + env(safe-area-inset-top) / 2) }
+  .welcome h1 { font-size:min(22vw,14cqh); margin:4px 0 }
+  .welcome-copy p { font-size:clamp(16px,4cqh,20px) }
+  .enter-cafe { margin:12px 0; min-height:44px; padding-block:8px; font-size:16px }
+  .rooftop { height:58% }
+  .rooftop::after { height:16cqh }
+}
+@container sky (height < 445px) {
+  .cafe-count { display:none }
+  .welcome-copy { top:calc(40% + env(safe-area-inset-top) / 2) }
+  .rooftop { height:48% }
+}
+@container sky (height <= 510px) and (aspect-ratio > 1.2) {
+  .site-header { padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right)) }
+  .welcome-copy { top:54%; left:26%; width:52%; padding:0 8px 0 max(8px,env(safe-area-inset-left)) }
+  .welcome h1 { font-size:min(12vw,20cqh) }
+  .enter-cafe { padding:8px 10px; gap:8px; font-size:15px; width:min(270px,100%) }
+  .rooftop { left:36%; height:90%; mask-image:linear-gradient(90deg,transparent,#000 26%),linear-gradient(transparent,#000 30%); mask-composite:intersect }
+  .rooftop img { object-fit:cover }
+}
+@container sky (height < 315px) {
+  .welcome h1 { font-size:16cqh }
+  .welcome-copy p { display:none }
+  .welcome-copy { top:60% }
 }

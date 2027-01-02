@@ -1,12 +1,14 @@
 "use client";
 import { ROOM_CAPACITY } from "../lib/protocol";
 import { usePublicData } from "./usePublicData";
+import { useAppViewport } from "./useAppViewport";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import {loadGuestSession} from "../lib/device-session";
 import { Consent } from "./Consent";
 export function Home() {
+ useAppViewport();
  const {data, error} = usePublicData("status", 10_000);
  const [consent,setConsent]=useState(false), [checking,setChecking]=useState(false);
  const router=useRouter();
