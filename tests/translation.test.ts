@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {baseLanguage,translateLocal,translationSupported} from "../lib/translation";
+import {baseLanguage,onTranslationReady,translateLocal,translationSupported} from "../lib/translation";
 
 test("device language tags are reduced to their base language",()=>{
  assert.equal(baseLanguage("en-IN"),"en");
@@ -11,6 +11,7 @@ test("device language tags are reduced to their base language",()=>{
 test("on-device translation automatically targets selected device language and fails safely",async()=>{
  const g=globalThis as Record<string,unknown>;
  const oldDetector=g.LanguageDetector,oldTranslator=g.Translator;
+ let notifications=0;const unsubscribe=onTranslationReady(()=>notifications++);
  try{
   delete g.LanguageDetector;delete g.Translator;
   assert.equal(translationSupported(),false);
@@ -22,5 +23,6 @@ test("on-device translation automatically targets selected device language and f
   assert.deepEqual(await translateLocal("bonjour","en-IN",false,true),{status:"translated",text:"hello"});
   assert.deepEqual(pairs,[{sourceLanguage:"fr",targetLanguage:"en"}]);
   assert.deepEqual(await translateLocal("hello","en-IN",false,true),{status:"same"});
- }finally{if(oldDetector===undefined)delete g.LanguageDetector;else g.LanguageDetector=oldDetector;if(oldTranslator===undefined)delete g.Translator;else g.Translator=oldTranslator;}
+  assert.equal(notifications,2);
+ }finally{unsubscribe();if(oldDetector===undefined)delete g.LanguageDetector;else g.LanguageDetector=oldDetector;if(oldTranslator===undefined)delete g.Translator;else g.Translator=oldTranslator;}
 });

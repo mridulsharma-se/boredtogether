@@ -6,12 +6,13 @@ test("incoming messages follow the device language and can show the original",as
  const sender=await senderContext.newPage(),reader=await readerContext.newPage();
  try{
   await reader.addInitScript(()=>{
-   const simulated=window as unknown as {testLanguage:string;LanguageDetector:unknown;Translator:unknown};
+   const simulated=window as unknown as {testLanguage:string;detectorReady:boolean;translatorReady:boolean;LanguageDetector:unknown;Translator:unknown};
    simulated.testLanguage="en-IN";
+   simulated.detectorReady=false;simulated.translatorReady=false;
    Object.defineProperty(navigator,"languages",{configurable:true,get:()=>[simulated.testLanguage]});
    Object.defineProperty(navigator,"language",{configurable:true,get:()=>simulated.testLanguage});
-   simulated.LanguageDetector={availability:async()=>"available",create:async()=>({detect:async()=>[{detectedLanguage:"fr",confidence:1}]})};
-   simulated.Translator={availability:async()=>"available",create:async(options:{targetLanguage:string})=>({translate:async(text:string)=>"["+options.targetLanguage+"] "+text})};
+   simulated.LanguageDetector={availability:async()=>simulated.detectorReady?"available":"downloadable",create:async()=>{simulated.detectorReady=true;return {detect:async()=>[{detectedLanguage:"fr",confidence:1}]};}};
+   simulated.Translator={availability:async()=>simulated.translatorReady?"available":"downloadable",create:async(options:{targetLanguage:string})=>{simulated.translatorReady=true;return {translate:async(text:string)=>"["+options.targetLanguage+"] "+text};}};
   });
   for(const page of [sender,reader]){
    await page.goto("/lounge");
@@ -22,8 +23,15 @@ test("incoming messages follow the device language and can show the original",as
   }
   await sender.getByRole("combobox",{name:"Chat message"}).fill("Bonjour mon ami");
   await sender.getByRole("button",{name:"Send",exact:true}).click();
+  await sender.getByRole("combobox",{name:"Chat message"}).fill("Bonjour encore");
+  await sender.getByRole("button",{name:"Send",exact:true}).click();
   const message=reader.locator("article").filter({hasText:"Bonjour mon ami"});
+  const another=reader.locator("article").filter({hasText:"Bonjour encore"});
+  await expect(message.getByRole("button",{name:"Translate",exact:true})).toBeVisible();
+  await expect(another.getByRole("button",{name:"Translate",exact:true})).toBeVisible();
+  await message.getByRole("button",{name:"Translate",exact:true}).click();
   await expect(message.getByText("[en] Bonjour mon ami",{exact:true})).toBeVisible();
+  await expect(another.getByText("[en] Bonjour encore",{exact:true})).toBeVisible();
   await expect(message.getByText("[en] Bonjour mon ami",{exact:true})).toHaveAttribute("lang","en-IN");
   await message.getByRole("button",{name:"Translated locally · Original"}).click();
   await expect(message.getByText("Bonjour mon ami",{exact:true})).toBeVisible();
