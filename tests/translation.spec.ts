@@ -22,15 +22,16 @@ test("incoming messages follow the device language and can show the original",as
   }
   await sender.getByRole("combobox",{name:"Chat message"}).fill("Bonjour mon ami");
   await sender.getByRole("button",{name:"Send",exact:true}).click();
-  await expect(reader.getByText("[en] Bonjour mon ami",{exact:true})).toBeVisible();
-  await reader.getByRole("button",{name:"Translated locally · Original"}).click();
-  await expect(reader.getByText("Bonjour mon ami",{exact:true})).toBeVisible();
-  await reader.getByRole("button",{name:"Show translation"}).click();
+  const message=reader.locator("article").filter({hasText:"Bonjour mon ami"});
+  await expect(message.getByText("[en] Bonjour mon ami",{exact:true})).toBeVisible();
+  await message.getByRole("button",{name:"Translated locally · Original"}).click();
+  await expect(message.getByText("Bonjour mon ami",{exact:true})).toBeVisible();
+  await message.getByRole("button",{name:"Show translation"}).click();
   await reader.evaluate(()=>{
    (window as unknown as {testLanguage:string}).testLanguage="es-ES";
    window.dispatchEvent(new Event("languagechange"));
   });
-  await expect(reader.getByText("[es] Bonjour mon ami",{exact:true})).toBeVisible();
+  await expect(message.getByText("[es] Bonjour mon ami",{exact:true})).toBeVisible();
  }finally{
   await senderContext.close();
   await readerContext.close();
