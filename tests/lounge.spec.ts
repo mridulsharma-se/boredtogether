@@ -74,17 +74,24 @@ test("a delayed chat confirmation preserves a new draft and prevents duplicate s
 
 test("general chat stays usable while an older room server is updating", async ({page}) => {
   let legacySnapshots=0;
+  function asLegacy(frame:string) {
+    if(!frame.startsWith('42["room:state",')) return frame;
+    const packet=JSON.parse(frame.slice(2));
+    delete packet[1].channel;
+    delete packet[1].mentionable;
+    legacySnapshots++;
+    return "42"+JSON.stringify(packet);
+  }
+  // The first snapshot can arrive over HTTP polling before the WebSocket upgrade.
+  await page.route(/\/socket\.io\/\?.*transport=polling/, async route => {
+    if(route.request().method()!=="GET" || !new URL(route.request().url()).searchParams.has("sid")) return route.continue();
+    const response=await route.fetch();
+    const body=(await response.text()).split("\x1e").map(asLegacy).join("\x1e");
+    await route.fulfill({response,body});
+  });
   await page.routeWebSocket(/\/socket\.io\//, socket => {
     const server=socket.connectToServer();
-    server.onMessage(frame => {
-      if(typeof frame==="string"&&frame.startsWith('42["room:state",')){
-        const packet=JSON.parse(frame.slice(2));
-        delete packet[1].channel;
-        delete packet[1].mentionable;
-        legacySnapshots++;
-        socket.send("42"+JSON.stringify(packet));
-      }else socket.send(frame);
-    });
+    server.onMessage(frame => socket.send(typeof frame==="string" ? asLegacy(frame) : frame));
   });
   await page.goto("/lounge");
   await page.getByLabel("I am 18 or older.").check();
@@ -96,7 +103,7 @@ test("general chat stays usable while an older room server is updating", async (
   await expect(input).toBeEnabled();
   await input.fill("General stays available");
   await input.press("Enter");
-  await expect(page.getByText("General stays available",{exact:true})).toBeVisible();
+  await expect(page.locator("article.own-message").getByText("General stays available",{exact:true})).toBeVisible();
   await page.getByRole("tab",{name:"18+ chat"}).click();
   await expect(page.getByText("18+ chat is updating. Please try again in a moment.")).toBeVisible();
   await expect(page.getByRole("dialog",{name:"18+ chat"})).toHaveCount(0);
@@ -152,6 +159,10 @@ test("phone navigation keeps chat, invite, and activities usable without overflo
   await expect(page.getByText("Live",{exact:true})).toBeVisible();
   const nav=page.getByRole("navigation",{name:"Room navigation"});
   await expect(nav.getByRole("button",{name:"Chat"})).toHaveAttribute("aria-pressed","true");
+  await expect(nav).toBeInViewport({ratio:1});
+  const composer=page.locator(".chat-form .compose");
+  await expect(composer).toBeInViewport({ratio:1});
+  expect(await composer.evaluate(el=>el.getBoundingClientRect().bottom <= document.querySelector(".mobile-room-nav")!.getBoundingClientRect().top)).toBe(true);
   await page.getByRole("combobox",{name:"Chat message"}).fill("My unsent mobile draft");
   await nav.getByRole("button",{name:"Lounge"}).click();
   await expect(page.getByRole("img",{name:/pixel art café/})).toBeVisible();
@@ -459,4 +470,19 @@ test("two guests play chess across desktop and mobile while the chat stays avail
   await b.getByRole("navigation",{name:"Room navigation"}).getByRole("button",{name:"Chat"}).click();
   await expect(b.getByRole("combobox",{name:"Chat message"})).toBeVisible();
  }finally{await desktop.close();await mobile.close();await spectator.close();}
+});
+
+test("the mobile entry guide can be dismissed and the call to action fits on screen", async ({page})=>{
+ await page.setViewportSize({width:320,height:568});
+ await page.goto("/");
+ const guide=page.getByRole("button",{name:"How it works"});
+ await guide.click();
+ const dialog=page.getByRole("dialog",{name:"How it works"});
+ await expect(dialog).toBeVisible();
+ await expect(dialog.getByRole("link",{name:"community rules"})).toHaveAttribute("href","/guidelines");
+ await page.keyboard.press("Escape");
+ await expect(dialog).toBeHidden();
+ await expect(guide).toBeFocused();
+ await expect(page.getByRole("button",{name:/Let's be bored together/})).toBeInViewport({ratio:1});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
 });

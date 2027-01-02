@@ -12,7 +12,12 @@ import { avatars, moods, reactions, ROOM_CAPACITY, ROOM_FULL, type ChatChannel, 
 import { chooseUnused, icebreakers } from "../lib/icebreakers";
 import { CafeScene } from "./CafeScene";
 import { Consent } from "./Consent";
-import { PixelAvatar } from "./Pixel";
+import Link from "next/link";
+import {
+ ArrowUp, ChessKnight, Coffee, Heart, Lightbulb, MessageCircle, MessageSquareHeart,
+ MessagesSquare, Share2, UsersRound
+} from "lucide-react";
+import { BrandMark, PixelAvatar } from "./Pixel";
 import { Feedback } from "./Feedback";
 import { ChessTable } from "./ChessTable";
 import { MentionInput } from "./MentionInput";
@@ -33,6 +38,10 @@ export function Lounge() {
 
  const usedIcebreakers=useRef(new Set<string>());
  const [mobileView,setMobileView]=useState<"chat"|"lounge"|"activities">("chat");
+ function navigateRoom(view: typeof mobileView) {
+  setMobileView(view);
+  window.scrollTo(0,0);
+ }
  const {keyboard,compact}=useChatViewport(!!guest);
  const [roomFull,setRoomFull]=useState(false);
  const [shareLabel,setShareLabel]=useState("Invite");
@@ -172,28 +181,36 @@ export function Lounge() {
  if(!guest) return <main className="page-shell empty-lounge"><h1>Come into the café.</h1><button className="primary" onClick={()=>setConsent(true)}>Enter the lounge →</button>
   {consent&&<Consent onClose={()=>setConsent(false)} onEnter={g=>{setGuest(g);setConsent(false);}}/>}</main>;
  return <main className="lounge-shell" data-view={mobileView} data-keyboard={keyboard?"open":"closed"} data-compact={compact?"true":"false"}>
-  <div className="lounge-heading"><div><h1>The café lounge</h1></div>
-   <div className="heading-tools"><span className="live-count"><i className={"live-dot "+(status!=="Connected"?"offline":"")}/>{connected ? (room?.people.length ?? 0)+" / "+(room?.capacity ?? ROOM_CAPACITY)+" here" : status}</span>
-   <button className="secondary invite-button" onClick={invite} aria-label="Invite a friend">{shareLabel}</button>
+  <div className="lounge-heading"><div className="room-brand">
+    <Link href="/" aria-label="Bored Together home"><BrandMark/></Link>
+    <h1><span>The </span>café<span> lounge</span></h1>
+   </div>
+   <div className="heading-tools"><span className="live-count" role="status"><i className={"live-dot "+(status!=="Connected"?"offline":"")}/>{connected ? (room?.people.length ?? 0)+" / "+(room?.capacity ?? ROOM_CAPACITY)+" here" : status}</span>
+   <button className="secondary invite-button" onClick={invite} aria-label="Invite a friend"><Share2 size={18} aria-hidden/><span>{shareLabel}</span></button>
    <button className="secondary profile-button" onClick={openProfile} aria-label="Your guest"><PixelAvatar avatar={me?.avatar || guest.avatar} size={25}/> Your guest</button></div></div>
   {!connected && status!=="Connecting" && <div className="connection-banner" role="status">{roomFull?ROOM_FULL:"Chat is paused. Your draft is still here."} <button onClick={()=>socket.current?.connect()}>Reconnect</button></div>}
   {notice&&<div className="toast" role="status">{notice}</div>}
   <nav className="mobile-room-nav" aria-label="Room navigation">
-   <button aria-pressed={mobileView==="chat"} onClick={()=>setMobileView("chat")}>Chat{(unread>0||mentionAlert)&&mobileView!=="chat"&&<i className="nav-dot"/>}</button>
-   <button aria-pressed={mobileView==="lounge"} onClick={()=>setMobileView("lounge")}>Lounge</button>
-   <button aria-pressed={mobileView==="activities"} onClick={()=>setMobileView("activities")}>Activities{room?.chess?.status==="waiting"&&!room.chess.me&&<i className="nav-dot"/>}</button>
+   <button aria-pressed={mobileView==="chat"} onClick={()=>navigateRoom("chat")}><MessageCircle size={21} aria-hidden/>Chat{(unread>0||mentionAlert)&&mobileView!=="chat"&&<i className="nav-dot"/>}</button>
+   <button aria-pressed={mobileView==="lounge"} onClick={()=>navigateRoom("lounge")}><Coffee size={21} aria-hidden/>Lounge</button>
+   <button aria-pressed={mobileView==="activities"} onClick={()=>navigateRoom("activities")}><ChessKnight size={21} aria-hidden/>Activities{room?.chess?.status==="waiting"&&!room.chess.me&&<i className="nav-dot"/>}</button>
   </nav>
   <div className="lounge-layout">
    <section className="lounge-left" aria-label="Shared lounge">
     <div className="scene-frame"><CafeScene people={room?.people || []} self={guest.id} onMove={move} environment={room?.environment}/></div>
-    <div className="scene-tools"><span>Tap the floor to move · arrow keys work too</span>
+    <div className="scene-tools"><span>Tap the floor to move<span> or use the arrow keys</span></span>
      <details><summary>Seats</summary><div className="seat-list">{Array.from({length:6},(_,i)=><button key={i} disabled={room?.people.some(p=>p.seat===i&&p.id!==guest.id)} onClick={()=>action(a=>socket.current!.emit("avatar:move",{x:.13+i*.145,y:.64,seat:i},a))}>Seat {i+1}</button>)}</div></details>
      <div className="gesture-row">{reactions.map(e=><button key={e} aria-label={"Send "+e} onClick={()=>action(a=>socket.current!.emit("avatar:gesture",{emoji:e},a))}>{e}</button>)}</div>
     </div>
-    <details className="guest-roster">
+    <details className="guest-roster" open={mobileView==="lounge"}>
      <summary><span>Who's here</span><span>{room?.people.length ?? 0} / {room?.capacity ?? ROOM_CAPACITY} <span aria-hidden="true">⌄</span></span></summary>
      <ul>{room?.people.map(person=><li key={person.id}><PixelAvatar avatar={person.avatar} size={28}/><span>{person.name}{person.id===guest.id&&<small> · you</small>}{person.mood&&<small className="roster-mood">{person.mood}</small>}</span>{person.id!==guest.id&&<>{!blocked.includes(person.id)&&<><button className="secondary friend-roster" aria-label={social.list.some(f=>f.contact.id===person.id)?"Friend options for "+person.name:"Add "+person.name+" as friend"} onClick={()=>void addFriend(person.id)}>{social.list.some(f=>f.contact.id===person.id)?"✓":"＋"}</button><button className="secondary" aria-label={"Wave at "+person.name} onClick={()=>action(a=>socket.current!.emit("avatar:gesture",{emoji:"👋",target:person.id},a))}>👋</button></>}<button className="secondary roster-block" aria-label={(blocked.includes(person.id)?"Unblock ":"Block ")+person.name} onClick={()=>changeBlock(person.id,blocked.includes(person.id))}>{blocked.includes(person.id)?"Unblock":"Block"}</button></>}</li>)}</ul>
     </details>
+    {room?.people.length===1&&<div className="invite-card">
+      <h2>Room for one more</h2>
+      <p>Send a friend a link to this café.</p>
+      <button className="secondary" onClick={invite}><Share2 size={16} aria-hidden/>Invite a friend</button>
+    </div>}
     <ChessTable game={room?.chess??null} connected={connected} now={now}
       onJoin={ack=>{const s=socket.current;if(!s?.connected){ack({ok:false,error:"Reconnect to play."});return;}s.emit("chess:join",ack);}}
       onLeave={ack=>{const s=socket.current;if(!s?.connected){ack({ok:false,error:"Reconnect to continue."});return;}s.emit("chess:leave",ack);}}
@@ -201,20 +218,28 @@ export function Lounge() {
    </section>
    <section className="chat-panel" aria-label={chatTab==="public"?(channel==="general"?"General chat":"18+ chat"):"Friends and private chat"}>
     <div className="chat-switch" role="tablist" aria-label="Chat conversations">
-     <button role="tab" aria-selected={chatTab==="public"&&channel==="general"} disabled={switching} onClick={()=>switchChannel("general")}>General{mentionAlert?.channel==="general"&&<i className="nav-dot"/>}</button>
-     <button role="tab" aria-selected={chatTab==="public"&&channel==="adult"} disabled={switching} onClick={()=>switchChannel("adult")}>18+ chat{mentionAlert?.channel==="adult"&&<i className="nav-dot"/>}</button>
-     <button role="tab" aria-selected={chatTab==="friends"} disabled={switching} onClick={()=>openFriends()}>Friends {friendUnread&&chatTab!=="friends"&&<i className="nav-dot"/>}</button>
+     <button role="tab" aria-selected={chatTab==="public"&&channel==="general"} disabled={switching} onClick={()=>switchChannel("general")}><MessagesSquare size={16} aria-hidden/>General{mentionAlert?.channel==="general"&&<i className="nav-dot"/>}</button>
+     <button role="tab" aria-selected={chatTab==="public"&&channel==="adult"} disabled={switching} onClick={()=>switchChannel("adult")}><Heart size={16} aria-hidden/>18+ chat{mentionAlert?.channel==="adult"&&<i className="nav-dot"/>}</button>
+     <button role="tab" aria-selected={chatTab==="friends"} disabled={switching} onClick={()=>openFriends()}><UsersRound size={16} aria-hidden/>Friends {friendUnread&&chatTab!=="friends"&&<i className="nav-dot"/>}</button>
     </div>
     {chatTab==="friends"?<Friends guest={guest} version={socialVersion} translation={translation} onBack={()=>setChatTab("public")} onChange={socialChanged} people={room?.people??[]} blocked={blocked} focus={focusContact} social={social}/>:<>
-    <div className="chat-title"><h2 className="sr-only">{channel==="general"?"General chat":"18+ chat"}</h2><button className="feedback-trigger" onClick={()=>setFeedbackOpen(true)}>What should we improve?</button><span className="live-count"><i className={connected ? "live-dot" : "live-dot offline"}/>{connected ? "Live" : status==="Connecting" ? "Joining…" : "Offline"}</span></div>
-    <p className="chat-disclaimer">{channel==="general"?"Messages are visible to everyone in General.":"18+ messages are visible to everyone in this chat."}</p><TranslationSetting enabled={translation} onChange={toggleTranslation}/>
+    <div className="chat-title">
+     <h2 className="sr-only">{channel==="general"?"General chat":"18+ chat"}</h2>
+     <span className="live-count"><i className={connected ? "live-dot" : "live-dot offline"}/>{connected ? "Live" : status==="Connecting" ? "Joining…" : "Offline"}</span>
+     <span className="public-note">Public chat</span>
+     <button className="feedback-trigger" aria-label="What should we improve?" onClick={()=>setFeedbackOpen(true)}>
+      <MessageSquareHeart size={16} aria-hidden/> Feedback
+     </button>
+    </div>
     {room?.chess?.status==="waiting"&&!room.chess.me&&room.chess.white?.connected&&room.chess.white.name!=="Blocked guest"&&<button className="activity-invite" onClick={()=>{setMobileView("activities");requestAnimationFrame(()=>document.getElementById("chess-table")?.scrollIntoView({block:"nearest"}));}}><span>♟ {room.chess.white.name} wants to play chess</span><strong>Join →</strong></button>}
-    {quiet&&<div className="chat-starters">
-     <button onClick={suggestTopic} disabled={!!draft.trim()} title="Fill your draft with a conversation starter">✦ Topic idea</button>
-    </div>}
     {mentionAlert?.channel===channel&&<button className="mention-alert" onClick={()=>{const el=document.getElementById("chat-"+mentionAlert.messageId);if(el){el.scrollIntoView({block:"nearest"});setMentionAlert(null);}}}>@ {mentionAlert.from} mentioned you{mentionAlert.count>1?` · ${mentionAlert.count} mentions`:""} ↓</button>}
     <div className="message-scroll" role="log" aria-label="Chat history" aria-relevant="additions" ref={scroll} onScroll={()=>{const el=scroll.current;if(!el)return;nearBottom.current=el.scrollHeight-el.scrollTop-el.clientHeight<45;if(nearBottom.current)setUnread(0);}}>
-     {connected&&roomChannel===channel&&!visibleMessages.length&&<div className="chat-empty"><PixelAvatar avatar="lilac" size={42}/><strong>{room?.people.length===1?"You have the café to yourself.":"The chat is quiet."}</strong><span>Say hello, or invite someone to hang out.</span><button className="secondary" onClick={invite}>Invite a friend</button></div>}
+     {connected&&roomChannel===channel&&!visibleMessages.length&&<div className="chat-empty">
+      <div className="empty-art" aria-hidden/>
+      <h3>{room?.people.length===1?"First one here!":"The chat is quiet."}</h3>
+      <span>{room?.people.length===1?"Invite a friend to join you at the café.":"Say hello or try a topic idea."}</span>
+      <button className="secondary" onClick={invite}><Share2 size={16} aria-hidden/> Invite a friend</button>
+     </div>}
      {visibleMessages.map((m,index)=>{
       const previous=visibleMessages[index-1],own=m.author.id===guest.id;
       const date=new Date(m.created),day=date.toDateString(),newDay=!previous||new Date(previous.created).toDateString()!==day;
@@ -244,8 +269,10 @@ export function Lounge() {
     <div className="typing">{connected && typists.length>0 && (typists.length>2 ? "Several guests are typing…" : typists.join(" and ")+(typists.length===1?" is":" are")+" typing…")}</div>
     <form className="chat-form" onSubmit={e=>{e.preventDefault();if(!switching&&roomChannel===channel)send();}}>
      {reply&&<div className="reply-preview">Replying to {visibleMessages.find(m=>m.id===reply)?.author.name || "an earlier message"} <button type="button" aria-label="Cancel reply" onClick={()=>setReply(null)}>×</button></div>}
-     <div className="compose"><MentionInput key={channel} value={draft} disabled={switching||roomChannel!==channel} people={room&&roomChannel===channel?(room.mentionable??[]).filter(p=>p.id!==guest.id):[]} onChange={typing} onMention={markMention}/>
-      <button className="primary" onPointerDown={e=>{if(document.activeElement===document.getElementById("chat-message"))e.preventDefault();}} disabled={!draft.trim()||!connected||sending||switching||roomChannel!==channel}>{sending?"Sending…":"Send"}</button></div>
+     <div className="compose">
+      {quiet&&!draft.trim()&&<button type="button" className="topic-button" onClick={suggestTopic} title="Suggest a conversation starter" aria-label="Topic idea"><Lightbulb size={20} aria-hidden/></button>}
+      <MentionInput key={channel} value={draft} disabled={switching||roomChannel!==channel} people={room&&roomChannel===channel?(room.mentionable??[]).filter(p=>p.id!==guest.id):[]} onChange={typing} onMention={markMention}/>
+      <button className="primary" aria-label={sending?"Sending…":"Send"} onPointerDown={e=>{if(document.activeElement===document.getElementById("chat-message"))e.preventDefault();}} disabled={!draft.trim()||!connected||sending||switching||roomChannel!==channel}><ArrowUp size={22} strokeWidth={2.5} aria-hidden/></button></div>
     </form>
     </>}
    </section>
@@ -258,6 +285,7 @@ export function Lounge() {
    <label>Country (optional, aggregate only)<select value={country} onChange={e=>setCountry(e.target.value)}><option value="">Prefer not to say</option>
     {countryCodes.map(c=><option key={c} value={c}>{new Intl.DisplayNames(["en"],{type:"region"}).of(c) || c}</option>)}</select></label>
    {blocked.length>0&&<details className="blocked-list"><summary>Blocked guests ({blocked.length})</summary><ul>{blocked.map(id=><li key={id}><span>{room?.people.find(p=>p.id===id)?.name || "Previous guest · "+id.slice(-6)}</span><button className="secondary" disabled={!connected} onClick={()=>changeBlock(id,true)}>Unblock</button></li>)}</ul></details>}
+   <div className="guest-links"><Link href="/guidelines">Community rules</Link><Link href="/privacy">Privacy</Link></div>
    <button type="button" className="feedback-trigger" onClick={()=>{setProfileOpen(false);setFeedbackOpen(true);}}>Share feedback</button>
    <button className="primary wide" disabled={!connected} onClick={()=>action(a=>socket.current!.emit("avatar:update",{name,avatar,mood,country},r=>{if(r.ok){setProfileOpen(false);setGuest(g=>g?{...g,name,avatar,mood,country}:g);}a(r);}))}>Save guest</button>
    {notice&&<p role="status" className="error">{notice}</p>}

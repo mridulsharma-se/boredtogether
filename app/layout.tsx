@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import "./styles.css";
+import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/fraunces/full.css";
+import "./theme.css";
+import "./landing.css";
+import "./room.css";
 const title = "Bored Together";
 const description = "A tiny café on the internet. Chat with strangers, share a moment, or just hang out.";
 export const metadata: Metadata = {
@@ -9,7 +13,7 @@ export const metadata: Metadata = {
  openGraph: { type: "website", siteName: title, title, description, url: "/", images: [{ url: "/social-preview.png", width: 1200, height: 630, alt: "Bored Together — bored? someone else probably is too." }] },
  twitter: { card: "summary_large_image", title, description, images: ["/social-preview.png"] }
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f7f3e9", interactiveWidget: "resizes-content" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#fff5e5", viewportFit: "cover", interactiveWidget: "resizes-content" };
 export default function RootLayout({children}: Readonly<{children:React.ReactNode}>) {
  return <html lang="en"><body>{children}</body></html>;
 }

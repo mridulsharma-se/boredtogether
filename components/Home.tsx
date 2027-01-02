@@ -3,7 +3,7 @@ import { ROOM_CAPACITY } from "../lib/protocol";
 import { usePublicData } from "./usePublicData";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { CafeScene } from "./CafeScene";
+import { ArrowRight } from "lucide-react";
 import {loadGuestSession} from "../lib/device-session";
 import { Consent } from "./Consent";
 export function Home() {
@@ -19,20 +19,26 @@ export function Home() {
   finally {setChecking(false);}
   setConsent(true);
  }
- return <main className="home">
-  <section className="home-intro">
-   <h1>bored<span>?</span></h1>
-   <p>someone else probably is too.</p>
-   <button className="primary hero-button" disabled={checking} onClick={enter}>{checking?"Opening…":"Let's be bored together"} <span aria-hidden>↗</span></button>
-   <p className="home-meta">{data?.full && !data.canJoin ? "The café is full right now. Check back soon." : "No account needed. Just come as you are."}</p>
-  </section>
-  <section className="preview-wrap" aria-label="Lounge preview">
-   <div className="preview-frame"><CafeScene preview/></div>
-   <div className="preview-caption"><span><span className="caption-star">✦</span> The café lounge</span>
-    <span className="live-count" role="status"><i className={data?"live-dot":"live-dot offline"}/>
-      {error ? "Count unavailable" : data ? data.online+" / "+(data.capacity ?? ROOM_CAPACITY)+" in the lounge" : "Connecting…"}
-    </span></div>
-  </section>
-  {consent&&<Consent onClose={()=>setConsent(false)} onEnter={()=>{setConsent(false);router.push("/lounge");}}/>}
+ const full = data?.full && !data.canJoin;
+ return <main className="welcome">
+   <picture className="rooftop" aria-hidden="true">
+     <source media="(max-width: 620px) and (orientation:portrait)" srcSet="/rooftop-phone.webp"/>
+     <img src="/rooftop.webp" fetchPriority="high" alt="" width="1774" height="887"/>
+   </picture>
+   <div className="welcome-copy">
+     <div className="cafe-count" role="status">
+       <i className={data ? "live-dot" : "live-dot offline"}/>
+       {error ? "Count unavailable" : data
+         ? data.online+" / "+(data.capacity ?? ROOM_CAPACITY)+" in the lounge"
+         : "Checking the lounge…"}
+     </div>
+     <h1><i aria-hidden/>bored<span>?</span><i aria-hidden/></h1>
+     <p>someone else probably is too.</p>
+     <button className="primary enter-cafe" disabled={checking} onClick={enter}>
+       {checking ? "Opening…" : "Let's be bored together"}<ArrowRight size={22} strokeWidth={2.5} aria-hidden/>
+     </button>
+     <small>{full ? "The café is full right now. Check back soon." : "No account needed  ·  18+ only"}</small>
+   </div>
+   {consent && <Consent onClose={()=>setConsent(false)} onEnter={()=>{setConsent(false);router.push("/lounge");}}/>}
  </main>;
 }
