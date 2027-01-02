@@ -1,6 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {translateLocal,translationSupported} from "../lib/translation";
+import {baseLanguage,translateLocal,translationSupported} from "../lib/translation";
+
+test("device language tags are reduced to their base language",()=>{
+ assert.equal(baseLanguage("en-IN"),"en");
+ assert.equal(baseLanguage("pt-BR"),"pt");
+ assert.equal(baseLanguage("zh-Hant-TW"),"zh");
+});
 
 test("on-device translation automatically targets selected device language and fails safely",async()=>{
  const g=globalThis as Record<string,unknown>;

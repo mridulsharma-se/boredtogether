@@ -1,0 +1,38 @@
+import {test,expect} from "@playwright/test";
+
+test("incoming messages follow the device language and can show the original",async({browser})=>{
+ const senderContext=await browser.newContext({extraHTTPHeaders:{"x-forwarded-for":"192.0.2.91"}});
+ const readerContext=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,extraHTTPHeaders:{"x-forwarded-for":"192.0.2.92"}});
+ const sender=await senderContext.newPage(),reader=await readerContext.newPage();
+ try{
+  await reader.addInitScript(()=>{
+   const simulated=window as unknown as {testLanguage:string;LanguageDetector:unknown;Translator:unknown};
+   simulated.testLanguage="en-IN";
+   Object.defineProperty(navigator,"languages",{configurable:true,get:()=>[simulated.testLanguage]});
+   Object.defineProperty(navigator,"language",{configurable:true,get:()=>simulated.testLanguage});
+   simulated.LanguageDetector={availability:async()=>"available",create:async()=>({detect:async()=>[{detectedLanguage:"fr",confidence:1}]})};
+   simulated.Translator={availability:async()=>"available",create:async(options:{targetLanguage:string})=>({translate:async(text:string)=>"["+options.targetLanguage+"] "+text})};
+  });
+  for(const page of [sender,reader]){
+   await page.goto("/lounge");
+   await page.getByLabel("I am 18 or older.").check();
+   await page.getByLabel(/I accept the/).check();
+   await page.getByRole("dialog").getByRole("button",{name:"Enter the lounge"}).click();
+   await expect(page.getByText("Live",{exact:true})).toBeVisible();
+  }
+  await sender.getByRole("combobox",{name:"Chat message"}).fill("Bonjour mon ami");
+  await sender.getByRole("button",{name:"Send",exact:true}).click();
+  await expect(reader.getByText("[en] Bonjour mon ami",{exact:true})).toBeVisible();
+  await reader.getByRole("button",{name:"Translated locally · Original"}).click();
+  await expect(reader.getByText("Bonjour mon ami",{exact:true})).toBeVisible();
+  await reader.getByRole("button",{name:"Show translation"}).click();
+  await reader.evaluate(()=>{
+   (window as unknown as {testLanguage:string}).testLanguage="es-ES";
+   window.dispatchEvent(new Event("languagechange"));
+  });
+  await expect(reader.getByText("[es] Bonjour mon ami",{exact:true})).toBeVisible();
+ }finally{
+  await senderContext.close();
+  await readerContext.close();
+ }
+});
