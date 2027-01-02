@@ -7,7 +7,7 @@ function api(){return globalThis as unknown as NativeAPI;}
 export function translationSupported(){return !!api().LanguageDetector&&!!api().Translator;}
 export function deviceLanguage(){return (typeof navigator!=="undefined"?(navigator.languages?.[0]||navigator.language):"en")||"en";}
 export function languageName(language:string){try{return new Intl.DisplayNames([language],{type:"language"}).of(language)||language;}catch{return language;}}
-export function baseLanguage(language:string){try{return new Intl.Locale(language).language;}catch{return language.split("-")[0].toLowerCase();}}
+export function baseLanguage(language:string){try{const locale=new Intl.Locale(language);if(locale.language==="zh"&&(locale.script==="Hant"||(!locale.script&&["TW","HK","MO"].includes(locale.region??""))))return "zh-Hant";return locale.language;}catch{return language.split("-")[0].toLowerCase();}}
 let detector:Promise<Detector>|undefined;
 const translators=new Map<string,Promise<TranslatorInstance>>();
 const readyListeners=new Set<()=>void>();

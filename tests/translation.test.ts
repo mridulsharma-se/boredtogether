@@ -2,10 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {baseLanguage,onTranslationReady,translateLocal,translationSupported} from "../lib/translation";
 
-test("device language tags are reduced to their base language",()=>{
+test("device language tags map to supported codes and retain Traditional Chinese",()=>{
  assert.equal(baseLanguage("en-IN"),"en");
  assert.equal(baseLanguage("pt-BR"),"pt");
- assert.equal(baseLanguage("zh-Hant-TW"),"zh");
+ assert.equal(baseLanguage("zh-Hant-TW"),"zh-Hant");
+ assert.equal(baseLanguage("zh-TW"),"zh-Hant");
+ assert.equal(baseLanguage("zh-HK"),"zh-Hant");
+ assert.equal(baseLanguage("zh-Hans-CN"),"zh");
 });
 
 test("on-device translation automatically targets selected device language and fails safely",async()=>{
@@ -25,5 +28,7 @@ test("on-device translation automatically targets selected device language and f
   assert.equal(detectors,1);assert.equal(translators,1);
   assert.deepEqual(await translateLocal("hello","en-IN",false,true),{status:"same"});
   assert.equal(notifications,2);
+  assert.deepEqual(await translateLocal("bonjour","zh-TW",false,true),{status:"translated",text:"hello"});
+  assert.ok(pairs.some(pair=>JSON.stringify(pair)===JSON.stringify({sourceLanguage:"fr",targetLanguage:"zh-Hant"})));
  }finally{unsubscribe();if(oldDetector===undefined)delete g.LanguageDetector;else g.LanguageDetector=oldDetector;if(oldTranslator===undefined)delete g.Translator;else g.Translator=oldTranslator;}
 });
