@@ -25,12 +25,12 @@ export async function translateLocal(text:string,target:string,allowDownload=fal
  const run=async():Promise<TranslationResult>=>{
   const remember=(value:TranslationResult)=>{if(!privateText){if(cache.size>=300)cache.delete(cache.keys().next().value!);cache.set(cacheId,value);}return value;};
   const {LanguageDetector,Translator}=api();if(!LanguageDetector||!Translator)return {status:"unavailable"};
-  if(!detector){const a=await LanguageDetector.availability();if(a==="unavailable")return {status:"unavailable"};if(a!=="available"&&!allowDownload)return {status:"download"};detector=LanguageDetector.create().then(value=>{announceReady();return value;}).catch(error=>{detector=undefined;throw error;});}
+  if(!detector){const a=await LanguageDetector.availability();if(!detector){if(a==="unavailable")return {status:"unavailable"};if(a!=="available"&&!allowDownload)return {status:"download"};detector=LanguageDetector.create().then(value=>{announceReady();return value;}).catch(error=>{detector=undefined;throw error;});}}
   const detected=(await (await detector).detect(text))[0];
   if(!detected||detected.confidence<.45||detected.detectedLanguage==="und")return remember({status:"unavailable"});
   const source=baseLanguage(detected.detectedLanguage);if(source===t)return remember({status:"same"});
   const pairKey=source+":"+t;let instance=translators.get(pairKey);
-  if(!instance){const options={sourceLanguage:source,targetLanguage:t};const a=await Translator.availability(options);if(a==="unavailable")return {status:"unavailable"};if(a!=="available"&&!allowDownload)return {status:"download"};if(translators.size>=4){const first=translators.keys().next().value!;void translators.get(first)?.then(v=>v.destroy?.()).catch(()=>{});translators.delete(first);}instance=Translator.create(options).then(value=>{announceReady();return value;}).catch(error=>{translators.delete(pairKey);throw error;});translators.set(pairKey,instance);}
+  if(!instance){const options={sourceLanguage:source,targetLanguage:t};const a=await Translator.availability(options);instance=translators.get(pairKey);if(!instance){if(a==="unavailable")return {status:"unavailable"};if(a!=="available"&&!allowDownload)return {status:"download"};if(translators.size>=4){const first=translators.keys().next().value!;void translators.get(first)?.then(v=>v.destroy?.()).catch(()=>{});translators.delete(first);}instance=Translator.create(options).then(value=>{announceReady();return value;}).catch(error=>{translators.delete(pairKey);throw error;});translators.set(pairKey,instance);}}
   const translated=await (await instance).translate(text);return remember(translated&&translated!==text?{status:"translated",text:translated}:{status:"same"});
  };
  // A gesture can authorize required downloads; automatic requests are serialized.

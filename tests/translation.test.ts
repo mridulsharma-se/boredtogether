@@ -16,12 +16,13 @@ test("on-device translation automatically targets selected device language and f
   delete g.LanguageDetector;delete g.Translator;
   assert.equal(translationSupported(),false);
   assert.deepEqual(await translateLocal("bonjour","en-IN"),{status:"unavailable"});
-  const pairs:unknown[]=[];
-  g.LanguageDetector={availability:async()=>"available",create:async()=>({detect:async(text:string)=>[{detectedLanguage:text==="hello"?"en":"fr",confidence:1}]})};
-  g.Translator={availability:async(options:unknown)=>{pairs.push(options);return "available";},create:async()=>({translate:async()=>"hello"})};
+  const pairs:unknown[]=[];let detectors=0,translators=0;
+  g.LanguageDetector={availability:async()=>"available",create:async()=>{detectors++;return {detect:async(text:string)=>[{detectedLanguage:text==="hello"?"en":"fr",confidence:1}]};}};
+  g.Translator={availability:async(options:unknown)=>{pairs.push(options);return "available";},create:async()=>{translators++;return {translate:async()=>"hello"};}};
   assert.equal(translationSupported(),true);
-  assert.deepEqual(await translateLocal("bonjour","en-IN",false,true),{status:"translated",text:"hello"});
-  assert.deepEqual(pairs,[{sourceLanguage:"fr",targetLanguage:"en"}]);
+  assert.deepEqual(await Promise.all([translateLocal("bonjour","en-IN",true,true),translateLocal("bonsoir","en-IN",true,true)]),[{status:"translated",text:"hello"},{status:"translated",text:"hello"}]);
+  assert.ok(pairs.every(pair=>JSON.stringify(pair)===JSON.stringify({sourceLanguage:"fr",targetLanguage:"en"})));
+  assert.equal(detectors,1);assert.equal(translators,1);
   assert.deepEqual(await translateLocal("hello","en-IN",false,true),{status:"same"});
   assert.equal(notifications,2);
  }finally{unsubscribe();if(oldDetector===undefined)delete g.LanguageDetector;else g.LanguageDetector=oldDetector;if(oldTranslator===undefined)delete g.Translator;else g.Translator=oldTranslator;}
