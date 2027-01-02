@@ -11,8 +11,10 @@ export function baseLanguage(language:string){try{return new Intl.Locale(languag
 let detector:Promise<Detector>|undefined;
 const translators=new Map<string,Promise<TranslatorInstance>>();
 const readyListeners=new Set<()=>void>();
+let readyVersion=0;
 export function onTranslationReady(listener:()=>void){readyListeners.add(listener);return()=>{readyListeners.delete(listener);};}
-function announceReady(){for(const listener of readyListeners)listener();}
+export function translationReadyVersion(){return readyVersion;}
+function announceReady(){readyVersion++;for(const listener of readyListeners)listener();}
 export type TranslationResult={status:"translated"|"same"|"download"|"unavailable";text?:string};
 const cache=new Map<string,TranslationResult>();
 let queue=Promise.resolve();
